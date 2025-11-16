@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensagens Inspiradoras</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .home-view, .message-view {
+            display: none;
+        }
+
+        .home-view.active, .message-view.active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 42px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-weight: bold;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        #qrcode {
+            display: inline-block;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .instruction {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            margin-top: 30px;
+        }
+
+        .message-container {
+            position: relative;
+            padding: 40px 30px;
+            animation: messageAppear 1s ease;
+        }
+
+        @keyframes messageAppear {
+            from { 
+                opacity: 0; 
+                transform: scale(0.8) rotateX(10deg);
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1) rotateX(0);
+            }
+        }
+
+        .quote-icon {
+            font-size: 60px;
+            color: #667eea;
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+
+        .message-text {
+            font-size: 28px;
+            line-height: 1.6;
+            color: #333;
+            font-style: italic;
+            margin: 30px 0;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .message-author {
+            font-size: 20px;
+            color: #667eea;
+            font-weight: bold;
+            margin-top: 25px;
+            font-style: normal;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 24px;
+            animation: sparkleFloat 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% { 
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        .counter {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #999;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+            h1 {
+                font-size: 32px;
+            }
+            .message-text {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <!-- Home View -->
+        <div class="home-view active">
+            <h1>✨ Mensagens Inspiradoras ✨</h1>
+            <p class="subtitle">Compartilhe inspiração com o mundo</p>
+            
+            <div id="qrcode"></div>
+            
+            <p class="instruction">
+                📱 <strong>Escaneie este QR Code</strong> e receba uma mensagem inspiradora!<br><br>
+                Cada vez que você escanear, uma nova mensagem tocará seu coração. 💫<br><br>
+                Compartilhe com amigos, família e todos que precisam de inspiração!
+            </p>
+
+            <button class="btn" onclick="showRandomMessage()">
+                🎲 Ver Mensagem Aleatória
+            </button>
+        </div>
+
+        <!-- Message View -->
+        <div class="message-view">
+            <div class="message-container" id="messageContainer">
+                <div class="quote-icon">"</div>
+                <div class="message-text" id="messageText"></div>
+                <div class="message-author" id="messageAuthor"></div>
+                <div class="category-badge" id="categoryBadge"></div>
+            </div>
+
+            <button class="btn" onclick="showRandomMessage()">
+                ✨ Nova Mensagem
+            </button>
+            
+            <button class="btn" onclick="backToHome()" style="background: linear-gradient(135deg, #6c757d, #495057); margin-left: 10px;">
+                🏠 Voltar
+            </button>
+
+            <div class="counter" id="counter"></div>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            { text: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", author: "João 3:16", category: "Bíblia" },
+            { text: "Tudo posso naquele que me fortalece.", author: "Filipenses 4:13", category: "Bíblia" },
+            { text: "O Senhor é o meu pastor e nada me faltará.", author: "Salmos 23:1", category: "Bíblia" },
+            { text: "Entrega o teu caminho ao Senhor; confia nele, e ele o fará.", author: "Salmos 37:5", category: "Bíblia" },
+            { text: "Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus.", author: "Isaías 41:10", category: "Bíblia" },
+            { text: "Eu sou o caminho, a verdade e a vida.", author: "João 14:6", category: "Bíblia" },
+            { text: "O amor é paciente, o amor é bondoso.", author: "1 Coríntios 13:4", category: "Bíblia" },
+            { text: "Bem-aventurados os puros de coração, porque eles verão a Deus.", author: "Mateus 5:8", category: "Bíblia" },
+            { text: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", author: "Mateus 11:28", category: "Bíblia" },
+            { text: "A fé é o firme fundamento das coisas que se esperam, e a prova das coisas que se não veem.", author: "Hebreus 11:1", category: "Bíblia" },
+            
+            { text: "Conhece-te a ti mesmo.", author: "Sócrates", category: "Filosofia" },
+            { text: "Só sei que nada sei.", author: "Sócrates", category: "Filosofia" },
+            { text: "A vida não examinada não vale a pena ser vivida.", author: "Sócrates", category: "Filosofia" },
+            { text: "O segredo da mudança é focar toda a sua energia não em lutar contra o velho, mas em construir o novo.", author: "Sócrates", category: "Filosofia" },
+            { text: "A verdadeira sabedoria vem a cada um de nós quando percebemos quão pouco entendemos sobre a vida, sobre nós mesmos e sobre o mundo que nos rodeia.", author: "Sócrates", category: "Filosofia" },
+            { text: "Sê mais lento ao prometer e mais rápido a realizar.", author: "Sócrates", category: "Filosofia" },
+            { text: "O contentamento é uma riqueza natural, o luxo é uma pobreza artificial.", author: "Sócrates", category: "Filosofia" },
+            { text: "Uma vida sem desafios não vale a pena ser vivida.", author: "Sócrates", category: "Filosofia" },
+            { text: "Aquele que não se contenta com o que tem, não se contentaria com o que gostaria de ter.", author: "Sócrates", category: "Filosofia" },
+            { text: "As palavras falsas não são apenas más em si mesmas, mas infectam a alma com o mal.", author: "Sócrates", category: "Filosofia" },
+            
+            { text: "A imaginação é mais importante que o conhecimento.", author: "Albert Einstein", category: "Ciência" },
+            { text: "A vida é como andar de bicicleta. Para manter o equilíbrio, você precisa continuar se movendo.", author: "Albert Einstein", category: "Ciência" },
+            { text: "Loucura é fazer a mesma coisa repetidamente e esperar resultados diferentes.", author: "Albert Einstein", category: "Ciência" },
+            { text: "No meio da dificuldade reside a oportunidade.", author: "Albert Einstein", category: "Ciência" },
+            { text: "A mente que se abre a uma nova ideia jamais voltará ao seu tamanho original.", author: "Albert Einstein", category: "Ciência" },
+            { text: "Nunca desista de um sonho só por causa do tempo que levará para realizá-lo. O tempo passará de qualquer forma.", author: "Albert Einstein", category: "Ciência" },
+            { text: "O importante é não parar de questionar. A curiosidade tem sua própria razão de existir.", author: "Albert Einstein", category: "Ciência" },
+            { text: "Aprenda com o ontem, viva para o hoje, tenha esperança para o amanhã.", author: "Albert Einstein", category: "Ciência" },
+            { text: "A pessoa que nunca cometeu um erro nunca tentou nada novo.", author: "Albert Einstein", category: "Ciência" },
+            { text: "O valor de um homem deve ser visto no que ele dá e não no que ele é capaz de receber.", author: "Albert Einstein", category: "Ciência" },
+            
+            { text: "Não é sobre o quão forte você bate, mas sobre o quão forte você pode ser atingido e continuar seguindo em frente.", author: "Superman", category: "Heróis" },
+            { text: "Sempre há um caminho. Você só precisa encontrá-lo.", author: "Superman", category: "Heróis" },
+            { text: "Os sonhos salvam vidas. Eles mantêm a esperança viva.", author: "Superman", category: "Heróis" },
+            { text: "Você é muito mais forte do que pensa.", author: "Superman", category: "Heróis" },
+            { text: "Acreditar em si mesmo é o primeiro passo para alcançar o impossível.", author: "Superman", category: "Heróis" },
+            { text: "O verdadeiro poder vem da compaixão, não da força.", author: "Superman", category: "Heróis" },
+            { text: "Há um herói em cada um de nós.", author: "Superman", category: "Heróis" },
+            { text: "Nunca pare de lutar pelo que é certo, mesmo quando parece impossível.", author: "Superman", category: "Heróis" },
+            { text: "Às vezes, você precisa dar um salto de fé primeiro, a confiança vem depois.", author: "Superman", category: "Heróis" },
+            { text: "Um símbolo não precisa de palavras. Ele representa a melhor parte de nós.", author: "Superman", category: "Heróis" },
+            
+            { text: "O sucesso é a soma de pequenos esforços repetidos dia após dia.", author: "Robert Collier", category: "Motivação" },
+            { text: "Acredite em si mesmo e tudo será possível.", author: "Anônimo", category: "Motivação" },
+            { text: "A persistência é o caminho do êxito.", author: "Charles Chaplin", category: "Motivação" },
+            { text: "Grandes realizações exigem tempo.", author: "Anônimo", category: "Motivação" },
+            { text: "O futuro pertence àqueles que acreditam na beleza de seus sonhos.", author: "Eleanor Roosevelt", category: "Motivação" },
+            { text: "Você nunca é velho demais para definir outro objetivo ou sonhar um novo sonho.", author: "C.S. Lewis", category: "Motivação" },
+            { text: "O que não nos mata, nos fortalece.", author: "Friedrich Nietzsche", category: "Filosofia" },
+            { text: "A única maneira de fazer um ótimo trabalho é amar o que você faz.", author: "Steve Jobs", category: "Motivação" },
+            { text: "Sua única limitação é você mesmo.", author: "Anônimo", category: "Motivação" },
+            { text: "Acredite que você pode, e você já está no meio do caminho.", author: "Theodore Roosevelt", category: "Motivação" },
+            { text: "Não conte os dias, faça os dias contarem.", author: "Muhammad Ali", category: "Motivação" },
+            { text: "O começo é sempre hoje.", author: "Mary Shelley", category: "Motivação" },
+            { text: "A coragem não é ausência de medo, mas o triunfo sobre ele.", author: "Nelson Mandela", category: "Motivação" },
+            { text: "Seja a mudança que você deseja ver no mundo.", author: "Mahatma Gandhi", category: "Filosofia" },
+            { text: "Tudo o que um sonho precisa para ser realizado é alguém que acredite que ele possa ser realizado.", author: "Roberto Shinyashiki", category: "Motivação" },
+            { text: "A felicidade não é algo pronto. Ela vem de suas próprias ações.", author: "Dalai Lama", category: "Sabedoria" },
+            { text: "A gratidão transforma o que temos em suficiente.", author: "Anônimo", category: "Sabedoria" },
+            { text: "Você é mais corajoso do que acredita, mais forte do que parece e mais inteligente do que pensa.", author: "A.A. Milne", category: "Motivação" },
+            { text: "O pessimista vê dificuldade em cada oportunidade; o otimista vê oportunidade em cada dificuldade.", author: "Winston Churchill", category: "Sabedoria" },
+            { text: "Seja você mesmo; todos os outros já existem.", author: "Oscar Wilde", category: "Sabedoria" },
+            { text: "A esperança é a última que morre.", author: "Provérbio Popular", category: "Sabedoria" },
+            { text: "Trate os outros como você gostaria de ser tratado.", author: "Regra de Ouro", category: "Sabedoria" },
+            { text: "Aqueles que não se movem, não sentem as correntes que os prendem.", author: "Rosa Luxemburgo", category: "Filosofia" },
+            { text: "Você tem dentro de si a força, a paciência e a paixão para alcançar as estrelas e mudar o mundo.", author: "Harriet Tubman", category: "Motivação" },
+            { text: "O fracasso é apenas a oportunidade de começar de novo com mais inteligência.", author: "Henry Ford", category: "Motivação" },
+            { text: "A alegria está na jornada, não no destino.", author: "Anônimo", category: "Sabedoria" },
+            { text: "Faça de cada dia a sua obra-prima.", author: "John Wooden", category: "Motivação" },
+            { text: "Educar a mente sem educar o coração não é educação.", author: "Aristóteles", category: "Filosofia" },
+            { text: "Onde há vontade, há um caminho.", author: "Provérbio", category: "Motivação" },
+            { text: "Nada é impossível para aquele que insiste.", author: "Alexandre o Grande", category: "Motivação" },
+            { text: "A maior glória não está em nunca cair, mas em se levantar toda vez que caímos.", author: "Confúcio", category: "Sabedoria" },
+            { text: "Viva como se fosse morrer amanhã. Aprenda como se fosse viver para sempre.", author: "Mahatma Gandhi", category: "Sabedoria" },
+            { text: "Seja gentil sempre que possível. É sempre possível.", author: "Dalai Lama", category: "Sabedoria" },
+            { text: "O amor é a única força capaz de transformar um inimigo em amigo.", author: "Martin Luther King Jr.", category: "Sabedoria" },
+            { text: "Fazer o que você ama é a pedra angular de ter abundância em sua vida.", author: "Wayne Dyer", category: "Motivação" },
+            { text: "A paz começa com um sorriso.", author: "Madre Teresa", category: "Sabedoria" },
+            { text: "Ninguém pode voltar atrás e fazer um novo começo, mas qualquer um pode começar agora e fazer um novo fim.", author: "Chico Xavier", category: "Motivação" },
+            { text: "O impossível é apenas uma opinião.", author: "Paulo Coelho", category: "Motivação" },
+            { text: "Seja a luz na escuridão.", author: "Anônimo", category: "Inspiração" },
+            { text: "O amanhã pertence às pessoas que se preparam para ele hoje.", author: "Malcolm X", category: "Motivação" },
+            { text: "Acreditar em si mesmo é o primeiro segredo do sucesso.", author: "Anônimo", category: "Motivação" },
+            { text: "Cada dia é uma nova chance de mudar sua vida.", author: "Anônimo", category: "Motivação" },
+            { text: "A vida começa onde sua zona de conforto termina.", author: "Neale Donald Walsch", category: "Motivação" },
+            { text: "Você não pode mudar o vento, mas pode ajustar as velas.", author: "Confúcio", category: "Sabedoria" },
+            { text: "Os desafios são o que tornam a vida interessante. Superá-los é o que torna a vida significativa.", author: "Joshua Marine", category: "Motivação" },
+            { text: "O único lugar onde o sucesso vem antes do trabalho é no dicionário.", author: "Vidal Sassoon", category: "Motivação" },
+            { text: "Quando você quer alguma coisa, todo o universo conspira para que você realize seu desejo.", author: "Paulo Coelho", category: "Inspiração" },
+            { text: "Não espere por oportunidades extraordinárias. Aproveite as ocasiões comuns e torne-as grandiosas.", author: "Orison Swett Marden", category: "Motivação" },
+            { text: "A diferença entre o possível e o impossível está na determinação de uma pessoa.", author: "Tommy Lasorda", category: "Motivação" },
+            { text: "Sua atitude, não sua aptidão, determinará sua altitude.", author: "Zig Ziglar", category: "Motivação" },
+            { text: "Grandes mentes discutem ideias; mentes medianas discutem eventos; mentes pequenas discutem pessoas.", author: "Eleanor Roosevelt", category: "Sabedoria" },
+            { text: "Não deixe o barulho das opiniões dos outros abafar sua voz interior.", author: "Steve Jobs", category: "Motivação" },
+            { text: "O que você faz hoje pode melhorar todos os seus amanhãs.", author: "Ralph Marston", category: "Motivação" },
+            { text: "Acredite em milagres, mas não dependa deles.", author: "Immanuel Kant", category: "Filosofia" },
+            { text: "Seja paciente. Boas coisas levam tempo.", author: "Anônimo", category: "Sabedoria" }
+        ];
+
+        let messageCount = 0;
+        let viewedMessages = new Set();
+
+        // Gerar estrelas
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Gerar QR Code
+        function generateQRCode() {
+            const url = window.location.href;
+            new QRCode(document.getElementById("qrcode"), {
+                text: url,
+                width: 200,
+                height: 200,
+                colorDark: "#667eea",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        function showRandomMessage() {
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            const message = messages[randomIndex];
+            
+            document.querySelector('.home-view').classList.remove('active');
+            document.querySelector('.message-view').classList.add('active');
+            
+            const container = document.getElementById('messageContainer');
+            container.style.animation = 'none';
+            setTimeout(() => {
+                container.style.animation = 'messageAppear 1s ease';
+            }, 10);
+            
+            document.getElementById('messageText').textContent = message.text;
+            document.getElementById('messageAuthor').textContent = '— ' + message.author;
+            document.getElementById('categoryBadge').textContent = message.category;
+            
+            viewedMessages.add(randomIndex);
+            messageCount++;
+            document.getElementById('counter').textContent = `✨ Você já viu ${messageCount} ${messageCount === 1 ? 'mensagem' : 'mensagens'} de ${messages.length}`;
+            
+            createSparkles();
+        }
+
+        function backToHome() {
+            document.querySelector('.message-view').classList.remove('active');
+            document.querySelector('.home-view').classList.add('active');
+        }
+
+        function createSparkles() {
+            const container = document.getElementById('messageContainer');
+            for (let i = 0; i < 5; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = '✨';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 3000);
+            }
+        }
+
+        // Verificar se veio de QR Code scan
+        window.onload = function() {
+            createStars();
+            generateQRCode();
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('view') === 'message' || document.referrer !== window.location.href) {
+                showRandomMessage();
+            }
+        };
+    </script>
+</body>
+  </html>
